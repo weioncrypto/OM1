@@ -3,6 +3,7 @@ import time
 import typing as T
 
 import openai
+from openai import APIConnectionError, APIStatusError, RateLimitError
 from pydantic import BaseModel
 
 from llm import LLM, LLMConfig
@@ -127,6 +128,18 @@ class OpenAILLM(LLM[R]):
 
             return None
 
+        except APIConnectionError as e:
+            logging.error(f"OpenAI connection error: {e}")
+            return None
+        except RateLimitError as e:
+            logging.warning(f"OpenAI rate limit exceeded: {e}")
+            return None
+        except APIStatusError as e:
+            logging.error(f"OpenAI API error (status {e.status_code}): {e}")
+            return None
+        except (ValueError, KeyError) as e:
+            logging.error(f"Response parsing error: {e}", exc_info=True)
+            return None
         except Exception as e:
-            logging.error(f"OpenAI API error: {e}")
+            logging.error(f"Unexpected OpenAI error: {e}", exc_info=True)
             return None
