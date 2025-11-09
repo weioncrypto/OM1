@@ -19,7 +19,7 @@ Before contributing, please take a moment to read through the following guidelin
 
 *   **Fix Bugs:** Browse the [open issues](https://github.com/OpenmindAGI/OM1/issues) and look for bugs labeled "bug" or "help wanted." If you want to tackle a bug, comment on the issue to let us know you're working on it.
 
-*   **Implement Features:**  Check the [open issues](https://github.com/OpenmindAGI/OM1/issues) for features labeled "enhancement" or "bounty" or "help wanted".  It's best to discuss your approach in the issue comments *before* starting significant development.
+*   **Implement Features:**  Check the [open issues](https://github.com/OpenmindAGI/OM1/issues) for features labeled "enhancement" or "bounty" or "help wanted".  It's best to discuss your approach in the issue comments *before* starting significant development. For bounty opportunities, see our [Bounty Program Wiki](https://openmind.org/wiki/bounty-program).
 
 *   **Write Tests:**  OM1 aims for high test coverage.  If you're adding new code, please include corresponding tests. If you find areas with insufficient test coverage, adding tests is a great contribution.
 
@@ -31,7 +31,7 @@ Before contributing, please take a moment to read through the following guidelin
 
 2.  **Clone Your Fork with CLI:**
     ```bash
-    git clone [https://github.com/](https://github.com/)<your-username>/OM1.git
+    git clone https://github.com/<your-username>/OM1.git
     cd OM1
     ```
     (Replace `<your-username>` with your GitHub username.)
@@ -72,9 +72,15 @@ Before contributing, please take a moment to read through the following guidelin
 *   **Tests:** Write unit tests to ensure your code works as expected.  Use a testing framework like `pytest`.
 *   **Type Hints:** Use type hints (PEP 484) to improve code readability and maintainability.
 
+**Security and Environment Variables:**
+
+*   **Environment Files:** Never commit `.env` files or other files containing secrets to the repository. These files are automatically ignored by `.gitignore`.
+*   **Audio Files:** Audio files (`.wav`, `.mp3`, etc.) are also ignored to prevent accidentally committing large files.
+*   **API Keys:** Always use environment variables for API keys and sensitive configuration.
+
 **Code of Conduct:**
 
-Please review and adhere to our [Code of Conduct](./). We expect all contributors to be respectful and inclusive.
+Please review and adhere to our [Code of Conduct](CODE_OF_CONDUCT.md). We expect all contributors to be respectful and inclusive.
 
 **Getting Help:**
 
