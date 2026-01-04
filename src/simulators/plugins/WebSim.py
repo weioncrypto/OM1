@@ -386,6 +386,12 @@ class WebSim(Simulator):
 
                                             {/* Main Display */}
                                             <div className="flex-1 ml-4">
+                                                {state.llm_error_message && (
+                                                    <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4" role="alert">
+                                                        <strong className="font-bold">LLM Error:</strong>
+                                                        <span className="block sm:inline"> {state.llm_error_message}</span>
+                                                    </div>
+                                                )}
                                                 <div className="bg-white rounded-lg shadow p-4 mb-4">
                                                     <h2 className="text-xl font-bold mb-4">Current State</h2>
                                                     <div className="space-y-4">
@@ -569,6 +575,9 @@ class WebSim(Simulator):
         """Update simulator state"""
         if self._initialized:
             try:
+                # Update state from IOProvider even if no actions (e.g. for errors)
+                self._do_sim([], broadcast=False)
+
                 # Get or create event loop
                 try:
                     loop = asyncio.get_event_loop()
@@ -589,12 +598,15 @@ class WebSim(Simulator):
 
     def sim(self, actions: List[Action]) -> None:
         """Handle simulation updates from commands"""
+        self._do_sim(actions, broadcast=True)
+
+    def _do_sim(self, actions: List[Action], broadcast: bool = True) -> None:
+        """Internal method to update simulation state"""
         if not self._initialized:
             logging.warning("WebSim not initialized, skipping sim update")
             return
 
         try:
-            updated = False
             with self._lock:
                 earliest_time = self.get_earliest_time(self.io_provider.inputs)
                 logging.debug(f"earliest_time: {earliest_time}")
@@ -640,17 +652,14 @@ class WebSim(Simulator):
                         new_action = action.value
                         if new_action != self.state.current_action:
                             self.state.current_action = new_action
-                            updated = True
                     elif action.type == "speak":
                         new_speech = action.value
                         if new_speech != self.state.last_speech:
                             self.state.last_speech = new_speech
-                            updated = True
                     elif action.type == "emotion":
                         new_emotion = action.value
                         if new_emotion != self.state.current_emotion:
                             self.state.current_emotion = new_emotion
-                            updated = True
 
                 self.state_dict = {
                     "current_action": self.state.current_action,
@@ -658,16 +667,14 @@ class WebSim(Simulator):
                     "current_emotion": self.state.current_emotion,
                     "system_latency": system_latency,
                     "inputs": input_rezeroed,
+                    "llm_error_message": self.io_provider.llm_error_message,  # Added
                 }
 
-                logging.info(f"Inputs and LLM Outputs: {self.state_dict}")
-
-            if updated:
-                self._last_tick = 0
+            if broadcast:
                 self.tick()
 
         except Exception as e:
-            logging.error(f"Error in sim update: {e}")
+            logging.error(f"Error in _do_sim: {e}")
 
     async def cleanup(self):
         """Clean up resources"""

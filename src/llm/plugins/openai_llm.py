@@ -1,4 +1,5 @@
 import logging
+import re
 import time
 import typing as T
 
@@ -88,6 +89,7 @@ class OpenAILLM(LLM[R]):
 
             self.io_provider.llm_start_time = time.time()
             self.io_provider.set_llm_prompt(prompt)
+            self.io_provider.llm_error_message = None
 
             formatted_messages = [
                 {"role": msg.get("role", "user"), "content": msg.get("content", "")}
@@ -128,5 +130,10 @@ class OpenAILLM(LLM[R]):
             return None
 
         except Exception as e:
-            logging.error(f"OpenAI API error: {e}")
+            sanitized = re.sub(
+                r"(sk-|hf_|ghp_|AIza|om1_live_)[a-zA-Z0-9]{20,}", "[REDACTED]", str(e)
+            )
+            error_message = f"OpenAI API error: {sanitized}"
+            logging.error(error_message)
+            self.io_provider.llm_error_message = error_message
             return None
