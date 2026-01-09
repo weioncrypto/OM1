@@ -6,6 +6,19 @@
 <a href="https://x.com/openmind_agi">X</a> |
 <a href="https://discord.gg/openmind">Discord</a>
 </p>
+## Table of Contents
+
+- [Capabilities of OM1](#capabilities-of-om1)
+- [Architecture Overview](#architecture-overview)
+- [Getting Started](#getting-started)
+- [What's Next?](#whats-next)
+- [Interfacing with New Robot Hardware](#interfacing-with-new-robot-hardware)
+- [Recommended Development Platforms](#recommended-development-platforms)
+- [Full Autonomy Guidance](#full-autonomy-guidance)
+- [Intro to BrainPack](#intro-to-brainpack)
+- [Starting the system](#starting-the-system)
+- [Contributing](#contributing)
+- [License](#license)
 
 **OpenMind's OM1 is a modular AI runtime that empowers developers to create and deploy multimodal AI agents across digital environments and physical robots**, including Humanoids, Phone Apps, websites, Quadrupeds, and educational robots such as TurtleBot 4. OM1 agents can process diverse inputs like web data, social media, camera feeds, and LIDAR, while enabling physical actions including motion, autonomous navigation, and natural conversations. The goal of OM1 is to make it easy to create highly capable human-focused robots, that are easy to upgrade and (re)configure to accommodate different physical form factors.
 
@@ -112,17 +125,19 @@ We're excited to introduce **full autonomy** for Unitree Go2 and G1. Full autono
 - **om1-avatar** – A modern React-based frontend application that provides the user interface and avatar display system for OM1 robotics software.
 - **om1-video-processor** - The OM1 Video Processor is a Docker-based solution that enables real-time video streaming, face recognition, and audio capture for OM1 robots.
 
-## Intro to BrainPack?
+## Intro to BrainPack
 From research to real-world autonomy, a platform that learns, moves, and builds with you.
 We'll shortly be releasing the **BOM** and details on **DIY** for it.
 Stay tuned!
 
-Clone the following repos -
-- https://github.com/OpenMind/OM1.git
-- https://github.com/OpenMind/unitree-sdk.git
-- https://github.com/OpenMind/OM1-avatar.git
-- https://github.com/OpenMind/OM1-video-processor.git
+Clone the following repos:
 
+```bash
+git clone https://github.com/OpenMind/OM1.git
+git clone https://github.com/OpenMind/unitree-sdk.git
+git clone https://github.com/OpenMind/OM1-avatar.git
+git clone https://github.com/OpenMind/OM1-video-processor.git
+```
 ## Starting the system
 To start all services, run the following commands:
 - For OM1
